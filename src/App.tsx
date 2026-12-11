@@ -35,6 +35,7 @@ import {
 } from "./theme";
 
 type AppPage = "shader" | "browse" | "installation" | "mcp" | "not-found";
+const APP_PAGES = new Set<string>(["shader", "browse", "installation", "mcp", "not-found"]);
 
 type RouteState = {
   active: ReadyShader;
@@ -72,7 +73,7 @@ function routeStateFromUrl(): RouteState {
     browseCategory: route.browseCategory,
     browseTag: route.browseTag,
     routedVariantId,
-    page: route.page === "oauth-consent" || route.page === "pricing" ? "not-found" : route.page as AppPage,
+    page: APP_PAGES.has(route.page) ? route.page as AppPage : "not-found",
     canonicalPath: route.canonicalPath,
     legacy: route.legacy,
   };
